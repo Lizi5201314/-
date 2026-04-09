@@ -41,19 +41,23 @@ export default function Footer() {
             <h4 className="font-bold text-white text-sm font-pixel-cn">快速导航</h4>
             <div className="space-y-2">
               {[
-                { href: "#hero", label: "首页" },
-                { href: "#about", label: "关于我" },
-                { href: "#experience", label: "工作经历" },
-                { href: "#skills", label: "技能展示" },
+                { id: "hero", label: "首页" },
+                { id: "about", label: "关于我" },
+                { id: "experience", label: "工作经历" },
+                { id: "skills", label: "技能展示" },
               ].map((link) => (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  className="block text-sm transition-colors duration-200 hover:text-purple-400 font-pixel-cn"
+                <button
+                  key={link.id}
+                  onClick={() => {
+                    const navEvent = new CustomEvent('navigate', { detail: link.id });
+                    window.dispatchEvent(navEvent);
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }}
+                  className="block text-sm transition-colors duration-200 hover:text-purple-400 font-pixel-cn text-left w-full"
                   style={{ color: "rgba(255,255,255,0.45)" }}
                 >
                   {link.label}
-                </a>
+                </button>
               ))}
             </div>
           </div>

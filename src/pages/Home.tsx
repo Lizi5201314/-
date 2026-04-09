@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Navbar from "../components/Navbar";
 import HeroSection from "../components/HeroSection";
 import AboutSection from "../components/AboutSection";
@@ -8,6 +8,14 @@ import Footer from "../components/Footer";
 
 export default function Home() {
   const [activeTab, setActiveTab] = useState("hero");
+
+  useEffect(() => {
+    const handleNavigate = (e: any) => {
+      setActiveTab(e.detail);
+    };
+    window.addEventListener('navigate', handleNavigate);
+    return () => window.removeEventListener('navigate', handleNavigate);
+  }, []);
 
   const renderContent = () => {
     switch (activeTab) {
