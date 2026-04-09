@@ -44,7 +44,7 @@ export default function Footer() {
                 { id: "hero", label: "首页" },
                 { id: "about", label: "关于我" },
                 { id: "experience", label: "工作经历" },
-                { id: "skills", label: "技能展示" },
+                { id: "skills", label: "AI创意坊" },
               ].map((link) => (
                 <button
                   key={link.id}
