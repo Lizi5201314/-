@@ -75,7 +75,7 @@ export default function HeroSection({ onNavigate }: HeroSectionProps) {
                 transition={{ duration: 0.6, delay: 0.3 }}
                 className="flex items-center gap-4 text-2xl md:text-3xl text-zinc-400 font-light"
               >
-                <span className="text-white font-medium">{resumeData.education[0].major}</span>
+                <span className="text-white font-medium">ENFP</span>
                 <span className="w-12 h-[1px] bg-zinc-800" />
                 <AnimatePresence mode="wait">
                   <motion.span
